@@ -1,0 +1,14 @@
+# Lo completa DAM. Esqueleto mínimo con el endpoint de salud.
+openapi: 3.0.3
+info:
+  title: VulnFollowUp API
+  version: 0.1.0
+servers:
+  - url: https://vulnserver.local/api/dam
+paths:
+  /health:
+    get:
+      summary: Comprueba que la API está viva
+      responses:
+        "200":
+          description: OK
