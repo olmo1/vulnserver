@@ -1,0 +1,61 @@
+# Comprobaciones automáticas en cada pull request y en cada cambio de main.
+# Si alguna falla, el pull request no se puede integrar (ruleset: "Require status checks").
+name: Comprobaciones
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secretos:
+    name: Sin secretos en el repositorio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  api-docker:
+    name: Docker Compose de la API (DAM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar el compose y los puertos
+        run: |
+          if [ ! -f api/docker-compose.yml ]; then
+            echo "Todavía no hay api/docker-compose.yml: se omite."
+            exit 0
+          fi
+          # El .env real no está en Git: se usa la plantilla para validar
+          cp api/.env.example api/.env
+          docker compose -f api/docker-compose.yml config --format json > /tmp/compose.json
+          echo "Puertos publicados:"
+          jq -r '.services | to_entries[] | .key as $s | (.value.ports // [])[] | "  \($s): \(.host_ip // "0.0.0.0"):\(.published) -> \(.target)"' /tmp/compose.json
+          malos=$(jq '[.services[] | (.ports // [])[] | select((.host_ip // "") != "127.0.0.1")] | length' /tmp/compose.json)
+          if [ "$malos" -gt 0 ]; then
+            echo "::error file=api/docker-compose.yml::Hay puertos publicados fuera de 127.0.0.1. Usad \"127.0.0.1:8080:8080\" y la BD sin ports:."
+            exit 1
+          fi
+          echo "OK: todo se publica solo en 127.0.0.1"
+
+  openapi:
+    name: OpenAPI válido
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openapi-spec-validator
+      - run: openapi-spec-validator docs/api/openapi.yaml
+
+  scripts:
+    name: Scripts Bash (shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -not -path './.git/*' -print -exec shellcheck {} +
