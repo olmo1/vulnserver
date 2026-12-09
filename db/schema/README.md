@@ -1,0 +1,3 @@
+# db/schema
+
+Scripts numerados de tablas, vistas y procedimientos: `01_tablas.sql`, `02_vistas.sql`…
