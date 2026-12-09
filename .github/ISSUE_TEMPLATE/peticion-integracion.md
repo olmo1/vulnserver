@@ -1,19 +1,19 @@
 ---
-name: Petición de integración
-about: Un equipo necesita algo del otro (ASIR ↔ DAM)
-title: "[INTEGRACIÓN] "
-labels: integracion
+name: Solicitud a DAM
+about: ASIR necesita algo de la API o del equipo de DAM
+title: "[DAM] "
+labels: dam
 ---
 
-**Quién lo pide:** ASIR / DAM
+<!-- Citad al equipo (@...) para que les llegue el aviso. -->
 
 **Qué se necesita**
-<!-- Ej.: abrir el acceso de Nginx a la API en /api/, usuario de BD de solo lectura, nuevo endpoint... -->
+<!-- Ej.: endpoint /health, motor y versión de la BD, openapi.yaml, claves .pub, correo de Tailscale... -->
 
 **Para qué**
 
-**Datos concretos** (puertos, rutas, formato, tablas…)
+**Datos concretos** (puertos, rutas, formato, variables…)
 
 **Fecha límite**
 
-**¿Afecta al contrato?** Sí / No  <!-- Si es Sí, hay que actualizar docs/CONTRATO_API_DAM.md -->
+**¿Bloquea algo?** Sí (añadir etiqueta `bloqueante`) / No
