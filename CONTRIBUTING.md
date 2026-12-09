@@ -1,37 +1,31 @@
-# Normas de trabajo
+# Forma de trabajar
+
+## Regla en `main`
+
+Solo se cambia por **pull request**, con aprobación obligatoria del dueño de la carpeta (ver `.github/CODEOWNERS`). Cualquiera puede proponer cambios en cualquier carpeta, pero solo entran si los aprueba su dueño.
 
 ## Ramas
 
-- `main`: solo código revisado y que funciona. No se hace push directo.
-- `asir/<tema>`: trabajo de ASIR (por ejemplo, `asir/nginx-tls`).
-- `dam/<tema>`: trabajo de DAM (por ejemplo, `dam/endpoint-vulnerabilidades`).
-- `docs/<tema>`: cambios de documentación o del contrato de la API.
+`bloque/descripción`, por ejemplo `sri/vhost-https`, `dam/endpoint-health` o `bd/script-backup`.
 
 ## Commits
 
-Formato corto: `tipo(ámbito): descripción`
+Cortos y en presente: `sri: añade redirección 301 a HTTPS`.
 
-```
-feat(api): añade GET /api/v1/vulnerabilidades
-fix(nginx): corrige el proxy_pass hacia la API
-docs(contrato): fija el puerto de la API
-```
+## Etiquetas en cada hito
 
-Tipos: `feat`, `fix`, `docs`, `config`, `test`, `chore`.
+Por ejemplo `v0.1-seguimiento-09-12` o `v0.2-demo-dam`. En la defensa se puede enseñar cómo estaba el proyecto en cada entrega.
 
-## Pull requests
+## Regla de oro en `infra/`
 
-1. Cada PR enlaza su issue (`Closes #12`).
-2. Si toca el contrato, Nginx/UFW hacia la API o el formato de las respuestas, la revisa al menos una persona **del otro equipo**.
-3. Se rellena la plantilla del PR, incluida la sección «Cómo probarlo».
+Las rutas copian las del servidor: `infra/sri/nginx/sites-available/vulnserver` va a `/etc/nginx/sites-available/vulnserver`. Así cualquiera sabe dónde va cada archivo y Ansible solo tiene que copiarlos.
 
-## Issues
+## Lo que nunca entra en el repositorio
 
-- **Petición de integración**: cuando un equipo necesita algo del otro.
-- **Bug**: algo que no funciona.
-- Se cierran solo cuando quien lo pidió confirma que funciona.
+`.env`, `*.key`, `*.pem`, `ca.srl`, contraseñas y volcados con datos reales. Las contraseñas de Ansible van cifradas con `ansible-vault`.
 
-## Seguridad
+Si se sube un secreto por error: se avisa, **se cambia la clave** y después se limpia el historial. Borrar el archivo no basta.
 
-- Nunca se suben contraseñas, API keys ni certificados privados (`.key`, `.pem`).
-- Si se sube un secreto por error: se avisa en el grupo, **se cambia la clave** y luego se limpia el historial. Borrar el archivo no basta.
+## Incidencias
+
+Las incidencias del despliegue se abren como issue con la plantilla *Incidencia de despliegue*.
