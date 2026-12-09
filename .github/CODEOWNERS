@@ -4,9 +4,10 @@
 # Poned al menos dos personas por carpeta: GitHub no deja aprobar tu propio pull request.
 #
 # Cuando tengamos los usuarios, quitad la # de las líneas comentadas y cambiad los nombres.
+# Grupo 6 (ASIR): @olmo1 (Pablo), @GHOSTSAMURAIX (Adrián). Falta el usuario de Rodrigo.
 
-*                 @olmo1
-# *               @olmo1 @usuario-adrian @usuario-rodrigo
+*                 @olmo1 @GHOSTSAMURAIX
+# *               @olmo1 @GHOSTSAMURAIX @usuario-rodrigo
 
 /api/             @olmo1
 # /api/           @usuario-dam-1 @usuario-dam-2
@@ -16,7 +17,8 @@
 # /web/           @usuario-iaw-1 @usuario-iaw-2
 # /db/            @usuario-bd-1 @usuario-bd-2
 
-# /infra/aso/     @usuario-adrian @olmo1
-# /infra/sad/     @usuario-adrian @usuario-rodrigo @olmo1
-# /infra/sri/     @olmo1 @usuario-adrian
-# /infra/ansible/ @usuario-adrian @olmo1
+/infra/aso/       @GHOSTSAMURAIX @olmo1
+/infra/sad/       @GHOSTSAMURAIX @olmo1
+# /infra/sad/     @GHOSTSAMURAIX @usuario-rodrigo @olmo1
+/infra/sri/       @olmo1 @GHOSTSAMURAIX
+/infra/ansible/   @GHOSTSAMURAIX @olmo1
