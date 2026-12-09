@@ -34,7 +34,17 @@ En Windows (PowerShell o CMD):
 certutil -dump ca.crt
 ```
 
-En la salida de `certutil`, la línea **Cert Hash(sha1)** tiene que coincidir con la huella de arriba (sin los `:`). Si no coincide, **no se instala** y se avisa abriendo una issue.
+En la salida de `certutil`, la línea **Cert Hash(sha1)** (o **Hash de certificado(sha1)** si Windows está en español) tiene que coincidir con la huella de arriba, sin los `:`.
+
+Alternativa en PowerShell, que muestra solo la huella SHA-1 (sin `:` y en mayúsculas):
+
+```powershell
+(New-Object System.Security.Cryptography.X509Certificates.X509Certificate2 "ca.crt").Thumbprint
+```
+
+.NET resuelve las rutas relativas desde su propio directorio, que no siempre coincide con la carpeta de PowerShell. Si da error de archivo no encontrado, usad la ruta completa: `"$PWD\ca.crt"`.
+
+Si no coincide, **no se instala** y se avisa abriendo una issue.
 
 ## Instalar la CA en Windows
 
