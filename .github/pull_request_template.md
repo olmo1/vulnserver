@@ -1,16 +1,21 @@
-## Qué cambia
+## Qué se cambia
 
 Closes #
 
-## Parte
+## Carpeta / módulo
+- [ ] api (DAM)
+- [ ] web (IAW)
+- [ ] db (BD)
 - [ ] infra (ASIR)
-- [ ] API (DAM)
-- [ ] contrato / documentación
+- [ ] docs
 
-## Cómo probarlo
-<!-- Comandos o pasos concretos -->
+## Cómo se ha probado
+<!-- Comandos ejecutados y resultado obtenido -->
+
+## Capturas
+<!-- Arrastra aquí las capturas de la prueba -->
 
 ## Checklist
-- [ ] No hay contraseñas, claves ni certificados privados
-- [ ] Si toca la integración, lo revisa alguien del otro equipo
-- [ ] Si cambia el contrato, está actualizado `docs/CONTRATO_API_DAM.md`
+- [ ] No hay contraseñas, tokens ni claves privadas
+- [ ] Si cambia la API, está actualizado `docs/api/openapi.yaml`
+- [ ] Si afecta a otra carpeta, lo revisa su responsable
