@@ -63,7 +63,7 @@ sudo ss -tlnp | grep 8080
 En el *virtual host* HTTPS de `vulnserver.local` (`infra/sri/nginx/sites-available/vulnserver` → `/etc/nginx/sites-available/vulnserver`) se añade un `upstream` hacia `127.0.0.1:8080` y una `location /api/dam/`. La barra final de `proxy_pass` quita el prefijo: `/api/dam/health` llega a la API como `/health`.
 
 ```nginx
-upstream vulnfollowup {
+upstream dam_api {
     server 127.0.0.1:8080;
 }
 
@@ -71,14 +71,18 @@ server {
     # ... configuración HTTPS existente de vulnserver.local ...
 
     location /api/dam/ {
-        proxy_pass http://vulnfollowup/;
+        proxy_pass http://dam_api/;
         proxy_set_header Host              $host;
         proxy_set_header X-Real-IP         $remote_addr;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For   $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
 ```
+
+`X-Forwarded-For` se fija a `$remote_addr` en lugar de `$proxy_add_x_forwarded_for`: así la API recibe la IP real de la conexión y el cliente no puede falsearla enviando su propia cabecera `X-Forwarded-For`.
+
+> **Nota:** este bloque es el mínimo para que la API funcione detrás de Nginx. La configuración definitiva y endurecida del proxy (límite de peticiones, respuesta `503` en JSON si cae el contenedor y métodos HTTP permitidos) es responsabilidad de SAD e irá en `infra/sad/`.
 
 Se valida la sintaxis y, solo si es correcta, se recarga Nginx sin cortar las conexiones.
 
