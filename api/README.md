@@ -22,6 +22,23 @@ Carpeta de DAM. Todo lo que necesita ASIR para desplegar la API va aquí, entreg
 
 Nginx publica la API en `https://vulnserver.local/api/dam/` y la reenvía a `127.0.0.1:8080` **quitando el prefijo**: una petición a `/api/dam/health` llega a la API como `/health`.
 
+## Probar en local
+
+Antes de abrir el pull request, comprobad que todo arranca en limpio. Desde la raíz del repositorio:
+
+```bash
+cp api/.env.example api/.env     # copia de la plantilla
+nano api/.env                     # o cualquier editor: valores de PRUEBA, nunca los del servidor
+cd api && docker compose up -d    # arrancar la API y su BD
+docker compose ps                 # los contenedores deben estar running/healthy
+curl -s http://127.0.0.1:8080/health
+```
+
+`api/.env` **no se sube**: está en `.gitignore`. Si `git status` lo muestra como archivo nuevo, algo va mal; no lo añadáis.
+
+- Si vuestra BD **no es MySQL/MariaDB**, podéis cambiar los nombres de las variables de `api/.env.example` a los que use vuestro motor, siempre **sin valores**.
+- El servicio de la BD en el `docker-compose.yml` debe llamarse **`db`**. Si le dais otro nombre, cambiad `DB_HOST` para que coincida.
+
 ## Cómo entregarlo
 
 ```bash
