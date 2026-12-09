@@ -17,9 +17,9 @@ docs/     arquitectura, api/openapi.yaml, procedimientos y memorias
 | Carpeta | Módulo | Responsables |
 |---|---|---|
 | `api/`, `docs/api/` | DAM | _(por completar)_ |
-| `web/` | IAW · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
-| `db/` | BD · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
-| `infra/` | ASIR (ASO, SRI, SAD) · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
+| `web/` | IAW · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López (@usuario-rodrigo) |
+| `db/` | BD · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López (@usuario-rodrigo) |
+| `infra/` | ASIR (ASO, SRI, SAD) · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López (@usuario-rodrigo) |
 
 Los responsables de cada carpeta están también en `.github/CODEOWNERS`.
 
