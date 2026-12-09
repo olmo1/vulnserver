@@ -1,13 +1,22 @@
-# Dueños de cada carpeta: sus cambios necesitan su aprobación.
-# Los equipos son de la organización vulnserver-servidor2. Hasta que el repo
-# esté en la organización y existan los equipos, GitHub ignora estas líneas.
+# Dueños de cada carpeta: sus cambios necesitan su aprobación antes de entrar en main.
+# Repositorio personal (olmo1): aquí van USUARIOS de GitHub, no equipos.
+# Cada usuario tiene que ser colaborador con permiso de escritura (Settings → Collaborators).
+# Poned al menos dos personas por carpeta: GitHub no deja aprobar tu propio pull request.
+#
+# Cuando tengamos los usuarios, quitad la # de las líneas comentadas y cambiad los nombres.
 
-*                 @vulnserver-servidor2/asir
-/api/             @vulnserver-servidor2/dam
-/docs/api/        @vulnserver-servidor2/dam
-/web/             @vulnserver-servidor2/iaw
-/db/              @vulnserver-servidor2/bd
-/infra/aso/       @vulnserver-servidor2/aso-sad
-/infra/sad/       @vulnserver-servidor2/aso-sad
-/infra/sri/       @vulnserver-servidor2/sri
-/infra/ansible/   @vulnserver-servidor2/aso-sad
+*                 @olmo1
+# *               @olmo1 @usuario-adrian @usuario-rodrigo
+
+/api/             @olmo1
+# /api/           @usuario-dam-1 @usuario-dam-2
+/docs/api/        @olmo1
+# /docs/api/      @usuario-dam-1 @usuario-dam-2
+
+# /web/           @usuario-iaw-1 @usuario-iaw-2
+# /db/            @usuario-bd-1 @usuario-bd-2
+
+# /infra/aso/     @usuario-adrian @olmo1
+# /infra/sad/     @usuario-adrian @usuario-rodrigo @olmo1
+# /infra/sri/     @olmo1 @usuario-adrian
+# /infra/ansible/ @usuario-adrian @olmo1
