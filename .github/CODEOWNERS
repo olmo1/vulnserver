@@ -1,0 +1,13 @@
+# Dueños de cada carpeta: sus cambios necesitan su aprobación.
+# Los equipos son de la organización vulnserver-servidor2. Hasta que el repo
+# esté en la organización y existan los equipos, GitHub ignora estas líneas.
+
+*                 @vulnserver-servidor2/asir
+/api/             @vulnserver-servidor2/dam
+/docs/api/        @vulnserver-servidor2/dam
+/web/             @vulnserver-servidor2/iaw
+/db/              @vulnserver-servidor2/bd
+/infra/aso/       @vulnserver-servidor2/aso-sad
+/infra/sad/       @vulnserver-servidor2/aso-sad
+/infra/sri/       @vulnserver-servidor2/sri
+/infra/ansible/   @vulnserver-servidor2/aso-sad
