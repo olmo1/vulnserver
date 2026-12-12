@@ -1,0 +1,38 @@
+:root { --fondo:#f5f6f8; --texto:#1d2330; --borde:#d8dce3; --acento:#1f4e8c;
+        --critica:#c0392b; --alta:#e67e22; --media:#b8860b; --baja:#5a7d1a; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui, sans-serif; background:var(--fondo); color:var(--texto); }
+main { max-width:1100px; margin:0 auto; padding:1rem; }
+footer { text-align:center; padding:2rem 1rem; color:#667; font-size:.85rem; }
+.barra { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; padding:.75rem 1rem; background:var(--acento); }
+.barra a, .barra button { color:#fff; text-decoration:none; background:none; border:0; font:inherit; cursor:pointer; }
+.marca { font-weight:700; margin-right:auto; }
+nav { display:flex; gap:1rem; align-items:center; }
+nav form { margin:0; }
+.menu-boton { display:none; }
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:1rem; }
+.tarjetas div { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:1rem; }
+.tarjetas span { display:block; font-size:2rem; font-weight:700; }
+.tabla { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { padding:.5rem .6rem; border-bottom:1px solid var(--borde); text-align:left; white-space:nowrap; }
+.g-critica { color:var(--critica); font-weight:700; }
+.g-alta { color:var(--alta); font-weight:700; }
+.g-media { color:var(--media); }
+.g-baja { color:var(--baja); }
+.filtros, .ficha { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-end; margin:1rem 0; }
+label { display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; }
+input, select, button { font:inherit; padding:.45rem .6rem; border:1px solid var(--borde); border-radius:6px; }
+button { background:var(--acento); color:#fff; border-color:var(--acento); cursor:pointer; }
+button.peligro { background:var(--critica); border-color:var(--critica); }
+.acciones { display:flex; gap:.5rem; align-items:center; }
+.acciones form { margin:0; }
+.aviso { max-width:1100px; margin:1rem auto; padding:.75rem 1rem; background:#e8f0fb; border-left:4px solid var(--acento); }
+.aviso.error { background:#fdecea; border-color:var(--critica); }
+.login { max-width:360px; margin-top:10vh; }
+.login form { display:grid; gap:.75rem; }
+@media (max-width:700px) {
+  .menu-boton { display:block; border:1px solid #fff; }
+  nav { display:none; width:100%; flex-direction:column; align-items:flex-start; }
+  nav.abierto { display:flex; }
+}
