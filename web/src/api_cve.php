@@ -49,8 +49,8 @@ function cve_consultar(string $cve, bool $forzar = false): array {
                ?? $m['cvssMetricV30'][0]['cvssData']['baseScore']
                ?? $m['cvssMetricV2'][0]['cvssData']['baseScore'] ?? null;
 
-    db()->prepare('INSERT INTO cves_cache (cve, descripcion, puntuacion) VALUES (?, ?, ?) AS n
-                   ON DUPLICATE KEY UPDATE descripcion = n.descripcion, puntuacion = n.puntuacion,
+    db()->prepare('INSERT INTO cves_cache (cve, descripcion, puntuacion) VALUES (?, ?, ?)
+                   ON DUPLICATE KEY UPDATE descripcion = VALUES(descripcion), puntuacion = VALUES(puntuacion),
                                            consultado_en = CURRENT_TIMESTAMP')
         ->execute([$cve, $descripcion, $puntuacion]);
 
