@@ -1,55 +1,63 @@
-# VulnServer · Grupo 6 · Server 2
+<img src="docs/img/portada.png" alt="VulnServer: panel para gestionar las vulnerabilidades de los servidores de una empresa" width="100%">
 
-Proyecto intermodular (Nebrija FP): servidor *on-premise* de monitorización de vulnerabilidades. ASIR monta y asegura el servidor (Linux, Nginx, DNS, MySQL/MariaDB, UFW, Fail2ban, TLS, backups), DAM desarrolla la API **VulnFollowUp** e IAW la aplicación web PHP.
+VulnServer reúne en un panel los servidores de una empresa, las vulnerabilidades (CVE) de cada uno y su estado. Los datos de cada CVE salen del NVD, la base de datos oficial del NIST.
+
+Es el proyecto intermodular de 2.º de ASIR y DAM en Nebrija, y está **en curso**.
+
+| Cuadro de mando | Vulnerabilidades por gravedad |
+|:---:|:---:|
+| <img src="docs/img/cuadro.png" alt="Cuadro de mando con 5 servidores, 15 vulnerabilidades y 2 críticas sin resolver"> | <img src="docs/img/lista.png" alt="Lista de vulnerabilidades con servidor, gravedad, estado y CVSS"> |
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    U[Navegador] -->|HTTPS| N[Nginx]
+    N --> P[Panel en PHP]
+    P --> B[(MariaDB)]
+    P -->|HTTPS| V[API del NVD]
+    P --> D[API de DAM]
+```
+
+Si el NVD o la API de DAM no responden, el panel avisa y sigue funcionando. Las respuestas del NVD se guardan 24 horas, así que un CVE ya consultado se puede ver sin conexión.
+
+<p align="center"><img src="docs/img/cve.png" alt="Ficha de CVE-2021-44228 (Log4Shell) con los datos del NVD y el servidor afectado" width="700"></p>
+
+## Seguridad del panel
+
+| Riesgo | Medida |
+|---|---|
+| Inyección SQL | Consultas preparadas con PDO |
+| XSS | Escape del HTML y Content-Security-Policy |
+| CSRF | Token en todos los formularios |
+| Robo de sesión | Cookie `Secure`, `HttpOnly` y `SameSite=Strict`, y cierre a los 30 minutos sin uso |
+| Fuerza bruta | Los accesos fallidos van a un log que lee Fail2ban |
+| Permisos | Dos roles, admin y técnico, comprobados en el servidor |
+
+## Estado
+
+| Parte | Estado |
+|---|---|
+| Panel web y consulta al NVD | Funciona en la máquina virtual de pruebas |
+| API de DAM | Probada con una API simulada |
+| Despliegue en el servidor físico | Pendiente |
 
 ## Estructura
 
-```
-api/      DAM · VulnFollowUp (Docker: API en 127.0.0.1:8080, BD sin puertos publicados)
-web/      IAW · aplicación PHP (Nginx solo sirve web/public/)
-db/       BD · esquema, usuarios por aplicación y scripts de backup/restauración
-infra/    ASIR · aso/ (sistema), sri/ (Nginx, BIND), sad/ (SSH, UFW, Fail2ban, TLS), ansible/
-docs/     arquitectura, api/openapi.yaml, procedimientos y memorias
-```
-
-## Quién se encarga de qué
-
-| Carpeta | Módulo | Responsables |
-|---|---|---|
-| `api/`, `docs/api/` | DAM | _(por completar)_ |
-| `web/` | IAW · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
-| `db/` | BD · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
-| `infra/` | ASIR (ASO, SRI, SAD) · Grupo 6 | Pablo Rodríguez del Olmo (@olmo1), Adrián Krasimirov Mirchev (@GHOSTSAMURAIX), Rodrigo Martín López |
-
-Los responsables de cada carpeta están también en `.github/CODEOWNERS`.
-
-## Cómo trabajamos
-
-- Los cambios entran por **pull request** a `main`, con la plantilla rellena (qué cambia, cómo se ha probado y capturas). Normas completas en [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- Las **incidencias del despliegue** se abren como issue con la plantilla *Incidencia de despliegue*, para que quede todo registrado.
-- **Ningún secreto en el repo:** contraseñas y claves van en `.env` o `config.php`, que están en `.gitignore`. Solo se suben los `.example`. En `infra/sad/tls/` solo va `ca.crt` y los `.cnf`, nunca claves privadas.
-- El servidor descarga el código por HTTPS (`git clone https://github.com/olmo1/vulnserver.git /srv/vulnserver`). Al ser público no necesita credenciales; por eso **nunca** se sube un secreto.
-- **GitHub es el único canal de comunicación entre ASIR y DAM:** el código entra por pull request y todo lo demás (peticiones, altas, incidencias) por issues.
-- **Un pull request solo se integra si las 4 comprobaciones automáticas están en verde** (sin secretos, Docker Compose de la API, OpenAPI válido y shellcheck de los scripts). Si falla una, el error dice qué hay que corregir.
-
-## DAM: cómo pasar vuestro trabajo
-
-1. Aceptad la invitación de colaborador (llega al correo de vuestra cuenta de GitHub).
-2. Trabajad en una rama `dam/...` y dejad el código en `api/` y la documentación en `docs/api/`. Detalles en [`api/README.md`](api/README.md).
-3. Abrid un **pull request** a `main`. ASIR lo revisa y lo integra.
-4. Para tener acceso al servidor de pruebas, abrid una issue **Alta de un miembro de DAM** (una por persona).
-5. Si algo falla en el despliegue, issue **Incidencia de despliegue**. Para pedirnos algo, **Solicitud a DAM** / mención con `@`.
-6. Activad **Watch → All Activity** en el repositorio para que os lleguen los avisos.
-
-Los secretos (contraseñas, API key) **no pasan por GitHub**: ASIR los genera en el servidor y, si DAM necesita alguno para probar, se lo deja en su carpeta SFTP.
-
-## Datos del despliegue
-
-| Dato | Valor |
+| Carpeta | Contenido |
 |---|---|
-| Dominio | `vulnserver.local` |
-| API DAM (pública, vía Nginx) | `https://vulnserver.local/api/dam/` |
-| API DAM (interna) | `127.0.0.1:8080` (no accesible desde la LAN) |
-| Despliegue de la API | viernes 11/12/2026, 10:00 (etiqueta `v0.2-demo-dam`) |
-| Acceso de DAM al servidor | Tailscale (22, 80, 443) + SFTP con `dam-deploy` |
-| Procedimiento de despliegue | [`docs/procedimientos/despliegue-api-dam.md`](docs/procedimientos/despliegue-api-dam.md) |
+| [`web/`](web) | Panel en PHP. Nginx solo sirve `web/public/` |
+| [`api/`](api) | API VulnFollowUp, del equipo de DAM |
+| [`db/`](db) | Base de datos |
+| [`infra/`](infra) | Configuración del servidor |
+| [`docs/`](docs) | [Contrato de la API](docs/CONTRATO_API_DAM.md) y [guía de despliegue](docs/procedimientos/despliegue-api-dam.md) |
+
+Cada cambio entra por pull request y pasa cuatro comprobaciones automáticas: secretos, Docker Compose, OpenAPI y scripts de Bash.
+
+## Equipo
+
+- **Panel web:** Pablo Rodríguez del Olmo, Adrián Krasimirov Mirchev y Rodrigo Martín López.
+- **API VulnFollowUp:** equipo de DAM.
+- **Servidor:** varios equipos de 2.º de ASIR.
+
+¿Vas a colaborar? Las normas están en [`CONTRIBUTING.md`](CONTRIBUTING.md).
