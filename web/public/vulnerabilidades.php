@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = match ((int)($ex->errorInfo[1] ?? 0)) {
             1062    => 'Ese CVE ya está registrado en ese servidor.',
             1452    => 'El servidor elegido no existe.',
-            3819    => 'El CVE no cumple el formato que exige la base de datos.',
+            3819, 4025 => 'El CVE no cumple el formato que exige la base de datos.',
             default => 'No se ha podido guardar. Revisa los datos.',
         };
     }
